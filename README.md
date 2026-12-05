@@ -31,12 +31,12 @@ accessories with a clean and responsive layout.
 ## 4. Desktop View
 
 ![Desktop Screenshot](Desktop-img.png)
-![Product Screenshot](menu-img.png)
+![Product Screenshot](Menu-icon.png)
 ![Tablet Screenshot](Tablet-img.png)
 
 ## 5. Mobile View
 
-![Mobile Screenshot](mobile-img.png)
+![Mobile Screenshot](Mobile-img.png)
 
 ## 6. JavaScript Part B
 
