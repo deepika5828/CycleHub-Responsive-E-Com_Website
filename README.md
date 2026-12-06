@@ -31,7 +31,7 @@ accessories with a clean and responsive layout.
 ## 4. Desktop View
 
 ![Desktop Screenshot](Desktop-img.png)
-![Product Screenshot](Menu-icon.png)
+![Product Screenshot](Product-img.png)
 ![Tablet Screenshot](Tablet-img.png)
 
 ## 5. Mobile View
