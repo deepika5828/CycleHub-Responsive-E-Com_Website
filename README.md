@@ -51,7 +51,7 @@ Created JavaScript functions for:
 - Printing products using destructuring
 - Shopping cart using closure
 
-![Console Output Screenshot](Console-output.png)
+![Console Output Screenshot](images/Console-output.png)
 
 ## 7. Learning Outcomes
 
