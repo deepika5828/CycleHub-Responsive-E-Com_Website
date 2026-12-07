@@ -90,6 +90,44 @@ ul{
     border-color: var(--orange);
     font-weight: bold;
 }
+.nav-icons{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.icon-btn{
+  width:40px;
+  height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+  color:var(--white);
+  border:1px solid #3a3a3f;
+  border-radius:50%;
+  transition:color .25s, border-color .25s, background-color .25s;
+}
+.icon-btn:hover{
+  color:var(--orange);
+  border-color:var(--orange);
+}
+.icon-text{ 
+  display:none; 
+}   
+
+.nav-icons .cart{
+  height:40px;
+  padding:0 18px;
+  display:inline-flex;
+  align-items:center;
+}
+.nav-icons .cart a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+
 .cart{
   display:inline-flex;
   align-items:center;
@@ -156,6 +194,9 @@ ul{
     flex-direction: column;
     gap: 5px;
     width: 100%;
+    padding-bottom:14px;
+    border-bottom:1px solid #2a2a2a;  
+
   }
 
   .nav-links a {
@@ -173,25 +214,48 @@ ul{
   background-color: rgba(242, 138, 15, 0.10);
   padding: 11px 14px;
 }
-.cart {
-    width: 100%;
-    text-align: center;
-    padding: 10px;
-    border-radius: 8px;
+.nav-icons{
+  width:100%;
+  padding:6px 14px 0;                
+}
+
+.nav-icons .cart{
+  flex:1;              
+  width:auto;          
+  justify-content:center;
+  border-radius:8px;
 }
 }
 @media screen and (max-width:767px){
 
-  #menu:target{ display:flex; }          
+  #menu:target{ 
+    display:flex;
+   }          
 
   .menu-close{
-    display:block;
-    align-self:flex-end;
-    padding:0 4px;
-    font-size:28px;
-    line-height:1;
-    color:var(--white);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  align-self:flex-end;
+  width:36px;
+  height:36px;
+  font-size:24px;
+  line-height:1;
+  color:var(--white);
+  background:#222;
+  border-radius:50%;
+}
+}
+
+
+/* ---------- DESKTOP: above 1024px ---------- */
+@media screen and (min-width:1025px){
+  .products-grid{
+    grid-template-columns:repeat(3, minmax(0, 1fr));      
   }
+  .sidebar{
+     width:230px; 
+    }
 }
 
  /* ===== HERO BANNER ===== */
@@ -383,8 +447,6 @@ ul{
   }
 }
 
-
-/*-------------------------*/
 
 /* main */
 .main{
@@ -760,17 +822,6 @@ ul{
 
 
 
-/* ---------- DESKTOP: above 1024px ---------- */
-@media screen and (min-width:1025px){
-  .products-grid{
-    grid-template-columns:repeat(3, minmax(0, 1fr));      /* 3 columns */
-  }
-}
-@media screen and (min-width:1025px) and (max-width:1200px){
-  .sidebar{ width:230px; }
-}
-
-
 /* ---------- FILTER DRAWER: tablet + mobile (1024px and below)------ */
 @media screen and (max-width:1024px){
 
@@ -842,48 +893,71 @@ ul{
     pointer-events:auto;
   }
 }
-
+/* ---------- DESKTOP: 1025px and above ---------- */
+@media screen and (min-width:1025px){
+  .navbar{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    column-gap:32px;
+    align-items:center;
+  }
+  .nav-right{ display:contents; }
+  .nav-links{ justify-self:center; gap:6px; }
+  .nav-links a{ padding:8px 16px; }
+  .nav-icons{ justify-self:end; gap:12px; }
+}
 
 /* ---------- TABLET: 768px to 1024px ---------- */
 @media screen and (min-width:768px) and (max-width:1024px){
-
   .navbar{ 
-    padding:15px 24px;
-   }
-  .nav-right{ 
-    gap:16px;
-   }
+    padding:15px 24px; 
+  }
+  .nav-right{
+     gap:16px; 
+    }
   .nav-links{ 
     gap:4px; 
   }
   .nav-links a{
-     padding:8px 10px; 
+     padding:8px; 
+     
+     font-size:14px; 
     }
-
+  .nav-icons{
+     gap:6px; 
+    }
+  .nav-icons .cart{
+     height:36px;
+      padding:0 14px; 
+     font-size:14px;
+     }
+  .icon-btn{
+     width:36px;
+      height:36px; 
+      font-size:14px;
+     }
   .main{ 
-    gap:20px; padding:0 15px;
-   }
-
+    gap:20px;
+     padding:0 15px;
+     }
   .products-grid{
-    grid-template-columns:repeat(2, minmax(0, 1fr));      /* 2 columns */
-    gap:15px;
-  }
+     grid-template-columns:repeat(2, minmax(0, 1fr)); 
+     gap:15px; 
+    }
   .card{ 
     padding:10px;
    }
   .card img{
      height:150px; 
     }
-
-  .footer{
-    grid-template-columns:repeat(3, 1fr);                 /* 3 columns */
-    gap:24px;
-    padding:50px 24px 0;
+  .footer{ 
+    gap:24px; 
+    padding:50px 24px 0; 
   }
 }
 
 
-/* ---------- MOBILE: below 768px ---------- */
+/* ----- MOBILE: below 768px ---- */
 @media screen and (max-width:767px){
 
   #menu-check:checked ~ .nav-right{
@@ -897,9 +971,11 @@ ul{
     padding:0 15px;
     margin:25px auto;
   }
-  .products-grid{ grid-template-columns:1fr; }            /* 1 column */
 
-  /* footer stacked */
+  .products-grid{ 
+    grid-template-columns:1fr;
+   }            
+
   .footer{
     grid-template-columns:1fr;
     gap:24px;
